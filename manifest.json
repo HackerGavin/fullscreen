@@ -1,0 +1,29 @@
+{
+  "manifest_version": 2,
+  "name": "Fullscreen Toggle",
+  "version": "1.0",
+  "description": "Runs FullscreenController with a keybind",
+  "permissions": [
+    "activeTab",
+    "tabs"
+  ],
+  "background": {
+    "scripts": ["background.js"],
+    "persistent": false
+  },
+  "commands": {
+    "toggle_fullscreen": {
+      "description": "Toggle fullscreen",
+      "suggested_key": {
+        "default": "Ctrl+Shift+F"
+      }
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["fullscreen-controller.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
